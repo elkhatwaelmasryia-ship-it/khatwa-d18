@@ -737,3 +737,7 @@ html[data-theme="light"] .stat b{color:#08214A}
 html[data-theme="light"] .attach .ic,
 html[data-theme="light"] .menu-row .ic{background:rgba(46,114,219,.10)}
 html[data-theme="light"] .tabs button[aria-pressed="true"]{color:#062247;background:linear-gradient(180deg,color-mix(in oklab,var(--acc-2) 70%,#fff),color-mix(in oklab,var(--acc) 55%,#fff))}
+html[data-theme="light"] .chip.solid,
+html[data-theme="light"] .chip.acc{background:linear-gradient(180deg,var(--acc-2),var(--acc));color:#fff;border-color:transparent}
+html[data-theme="light"] .chip.acc{background:rgba(46,114,219,.12);color:color-mix(in oklab,var(--acc) 78%,#062247);border-color:rgba(46,114,219,.28)}
+html[data-theme="light"] .tab[aria-current="page"]::before{box-shadow:none}
