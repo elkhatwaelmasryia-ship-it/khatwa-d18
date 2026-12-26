@@ -714,3 +714,26 @@ html[data-theme="light"] .sheet{background:linear-gradient(180deg,#F5F9FF,#E4EEF
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
+
+/* ============ الوضع الفاتح: أسطح فاتحة + نصوص داكنة (نفس عائلة الأزرق) ============ */
+html[data-theme="light"] :is(.stat,.ccard,.lrow,.tcard,.prod,.chapter,.attach,.qcard,.opt,.menu,.faq,.kpi,.tabs,.langseg,.fchip,.iconbtn,.btn-ghost,.btn-quiet,.buybar,.switch,.chip,.chip.lock,.role,.tbl .pill){
+  background:linear-gradient(180deg,#FFFFFF,#F1F6FF);
+  border-color:rgba(20,62,130,.14);
+}
+html[data-theme="light"] :is(.hdr-eyebrow,.chip.acc,.chip.ok,.sec-head .link,.menu-row .ic,.verified,.tcard .rate,.chapter .idx,.stars,.rating-input button.on,.kpi .delta,.tbl .pill,.chapter-head .idx){
+  color:color-mix(in oklab,var(--acc) 78%,#062247);
+}
+html[data-theme="light"] .resume h3,
+html[data-theme="light"] .banner h3,
+html[data-theme="light"] .banner p{color:#fff}
+html[data-theme="light"] .resume .meta{color:rgba(222,236,255,.84)}
+html[data-theme="light"] .resume .eyebrow{color:#C6DCFF}
+html[data-theme="light"] .lesson:hover{background:rgba(46,114,219,.06)}
+html[data-theme="light"] .tabbar .tab{color:rgba(16,52,102,.62)}
+html[data-theme="light"] .tabbar .tab[aria-current="page"]{color:var(--acc)}
+html[data-theme="light"] .menu-row .chev,
+html[data-theme="light"] .chapter-head .chev{color:rgba(16,52,102,.45)}
+html[data-theme="light"] .stat b{color:#08214A}
+html[data-theme="light"] .attach .ic,
+html[data-theme="light"] .menu-row .ic{background:rgba(46,114,219,.10)}
+html[data-theme="light"] .tabs button[aria-pressed="true"]{color:#062247;background:linear-gradient(180deg,color-mix(in oklab,var(--acc-2) 70%,#fff),color-mix(in oklab,var(--acc) 55%,#fff))}
