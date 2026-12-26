@@ -51,7 +51,7 @@
   applyLang(savedLang);
 
   /* ---------- الراوتر ---------- */
-  const TABS = [
+  const tabs = () => [
     ["home", t("الرئيسية", "Home"), "home", "#/home"],
     ["courses", t("الكورسات", "Courses"), "grid", "#/courses"],
     ["packages", t("الباقات", "Packages"), "layers", "#/packages"],
@@ -90,6 +90,7 @@
 
   function render() {
     const v = route();
+    closeSheet();
     lastRoute = location.hash;
     LS.set("d18_route", location.hash);
 
@@ -118,7 +119,7 @@
     } else {
       tabbar.style.display = "";
       main.classList.remove("no-tab");
-      tabbar.innerHTML = TABS.map(([key, label, ic, href]) => `
+      tabbar.innerHTML = tabs().map(([key, label, ic, href]) => `
         <button class="tab" data-go="${href}" ${v.tab === key ? 'aria-current="page"' : ""}>
           ${I[ic]}<span>${label}</span>
         </button>`).join("");
@@ -263,11 +264,11 @@
         const c = window.HELP.byId(id);
         S.subscribed[id] = true;
         toast(t("تم الاشتراك — الفصول اتفتحت", "Subscribed — chapters unlocked"));
+        render();
         openSheet(`<h3>${t("تم تفعيل الكورس", "Course unlocked")}</h3>
           <p class="sub">${c.title}</p>
           <div class="panel tight mb12"><div class="between"><span class="xs muted">${t("المدفوع", "Paid")}</span><span class="strong">${c.price === 0 ? t("مجاني", "Free") : window.money(c.price) + " ج.م"}</span></div></div>
           <button class="btn btn-primary btn-block" data-close="1">${t("ابدأ أول درس", "Start first lesson")}</button>`);
-        render();
         break;
       }
       case "locked": {
